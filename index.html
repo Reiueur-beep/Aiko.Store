@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aiko Store - TopUp Roblox</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #ffe6f0, #ffffff);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .welcome {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef, #fbc2eb);
+      background-size: 300% 300%;
+      animation: gradientShift 10s ease infinite;
+      color: white;
+      text-align: center;
+    }
+    .welcome h1 {
+      font-size: 60px;
+      margin-bottom: 15px;
+      font-weight: normal;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+      font-family: 'Muthiara', cursive;
+    }
+    .welcome p {
+      font-size: 22px;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+    .scroll-down {
+      background: white;
+      color: #ff4d88;
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      border: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .scroll-down:hover {
+      background: #ff4d88;
+      color: white;
+    }
+
+    @keyframes gradientShift {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .topup {
+      padding: 70px 20px;
+      text-align: center;
+      background: #fff0f6;
+    }
+    .topup h2 {
+      font-size: 36px;
+      margin-bottom: 30px;
+      color: #ff4d88;
+    }
+
+    .game-grid {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    .game-card {
+      width: 200px;
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 6px 15px rgba(255,77,136,0.2);
+      cursor: pointer;
+      transition: transform 0.3s;
+      text-align: center;
+    }
+    .game-card:hover {
+      transform: translateY(-8px);
+    }
+    .game-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+    .game-card .title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff4d88;
+    }
+
+    .price-list {
+      display: none;
+      margin-top: 40px;
+      text-align: left;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .price-list h3 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #ff4d88;
+    }
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      border: 1px solid #ffcce0;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(255, 102, 153, 0.15);
+    }
+    .buy-btn {
+      background: #ff4d88;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+      box-shadow: 0 3px 8px rgba(255,77,136,0.3);
+      cursor: pointer;
+    }
+    .buy-btn:hover {
+      background: #e84176;
+    }
+
+    .note {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(255, 102, 153, 0.2);
+      font-size: 14px;
+      line-height: 1.6;
+      color: #444;
+    }
+    .note h4 { color: #ff4d88; margin-bottom: 10px; }
+
+    .coming-soon {
+      display: none;
+      margin-top: 30px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ff4d88;
+    }
+
+    /* Modal Invoice */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      text-align: left;
+    }
+    .modal-content h3 { margin-top: 0; color: #ff4d88; }
+    .modal-content label { display: block; margin: 10px 0 5px; }
+    .modal-content input {
+      width: 100%; padding: 10px;
+      border: 1px solid #ccc; border-radius: 8px;
+    }
+    .modal-content button {
+      margin-top: 15px;
+      background: #ff4d88; color: white;
+      padding: 10px 20px;
+      border: none; border-radius: 8px;
+      cursor: pointer;
+    }
+    .close-btn {
+      background: #aaa; margin-left: 10px;
+    }
+    .payment-info {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff0f6;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .payment-info strong {
+      color: #ff4d88;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Welcome -->
+  <section class="welcome">
+    <h1>Aiko Store</h1>
+    <p>Topup Roblox termurah dan legal ✨</p>
+    <button class="scroll-down" onclick="document.getElementById('topup').scrollIntoView({behavior: 'smooth'})">
+      Mulai TopUp
+    </button>
+  </section>
+
+  <!-- Topup -->
+  <section class="topup fade-in" id="topup">
+    <h2>Pilih Game</h2>
+    <div class="game-grid">
+      <div class="game-card" onclick="showRoblox()">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/16/Roblox_Logo_2022.png" alt="Roblox">
+        <div class="title">Roblox</div>
+      </div>
+      <div class="game-card" onclick="showComingSoon()">
+        <img src="https://upload.wikimedia.org/wikipedia/en/2/21/Mobile_Legends_Bang_Bang_logo.png" alt="MLBB">
+        <div class="title">Mobile Legends</div>
+      </div>
+      <div class="game-card" onclick="showComingSoon()">
+        <img src="https://upload.wikimedia.org/wikipedia/en/0/0f/Garena_Free_Fire_logo.png" alt="Free Fire">
+        <div class="title">Free Fire</div>
+      </div>
+    </div>
+
+    <!-- Roblox Price List -->
+    <div class="price-list" id="roblox-prices">
+      <h3>Daftar Harga Robux</h3>
+      <div class="price-item"><span>100 Robux</span><b>Rp 14.000</b><button class="buy-btn" onclick="openInvoice('100 Robux - Rp 14.000')">Beli</button></div>
+      <div class="price-item"><span>200 Robux</span><b>Rp 28.000</b><button class="buy-btn" onclick="openInvoice('200 Robux - Rp 28.000')">Beli</button></div>
+      <div class="price-item"><span>300 Robux</span><b>Rp 42.000</b><button class="buy-btn" onclick="openInvoice('300 Robux - Rp 42.000')">Beli</button></div>
+      <div class="price-item"><span>400 Robux</span><b>Rp 55.000</b><button class="buy-btn" onclick="openInvoice('400 Robux - Rp 55.000')">Beli</button></div>
+      <div class="price-item"><span>500 Robux</span><b>Rp 69.000</b><button class="buy-btn" onclick="openInvoice('500 Robux - Rp 69.000')">Beli</button></div>
+      <div class="price-item"><span>600 Robux</span><b>Rp 79.000</b><button class="buy-btn" onclick="openInvoice('600 Robux - Rp 79.000')">Beli</button></div>
+      <div class="price-item"><span>700 Robux</span><b>Rp 93.000</b><button class="buy-btn" onclick="openInvoice('700 Robux - Rp 93.000')">Beli</button></div>
+      <div class="price-item"><span>800 Robux</span><b>Rp 98.000</b><button class="buy-btn" onclick="openInvoice('800 Robux - Rp 98.000')">Beli</button></div>
+      <div class="price-item"><span>900 Robux</span><b>Rp 107.000</b><button class="buy-btn" onclick="openInvoice('900 Robux - Rp 107.000')">Beli</button></div>
+      <div class="price-item"><span>1000 Robux</span><b>Rp 123.000</b><button class="buy-btn" onclick="openInvoice('1000 Robux - Rp 123.000')">Beli</button></div>
+      <div class="price-item"><span>2000 Robux</span><b>Rp 240.000</b><button class="buy-btn" onclick="openInvoice('2000 Robux - Rp 240.000')">Beli</button></div>
+      <div class="price-item"><span>3000 Robux</span><b>Rp 360.000</b><button class="buy-btn" onclick="openInvoice('3000 Robux - Rp 360.000')">Beli</button></div>
+      <div class="price-item"><span>4000 Robux</span><b>Rp 475.000</b><button class="buy-btn" onclick="openInvoice('4000 Robux - Rp 475.000')">Beli</button></div>
+
+      <!-- Note -->
+      <div class="note">
+        <h4>📌 Catatan:</h4>
+        <ol>
+          <li>Kalau beli 100R set harga gamepassnya menjadi 143R</li>
+          <li>Kalau beli 200R harga gamepassnya menjadi 286R</li>
+          <li>Kalau beli 300R set harga gamepassnya menjadi 429R</li>
+          <li>Kalau beli 400R set harga gamepassnya menjadi 572R</li>
+          <li>Kalau beli 500R set harga gamepassnya menjadi 715R</li>
+          <li>Kalau beli 600R set harga gamepassnya menjadi 858R</li>
+          <li>Kalau beli 700R set harga gamepassnya menjadi 1000R</li>
+          <li>Kalau beli 800R set harga gamepassnya menjadi 1143R</li>
+          <li>Kalau beli 900R set harga gamepassnya menjadi 1286R</li>
+          <li>Kalau beli 1000R set harga gamepassnya menjadi 1429R</li>
+        </ol>
+        <p><b>⚠️ Jangan lupa matiin regional pricingnya yaaa 🫰🏻</b></p>
+        <p>❌ Gabisa bikin gamepass? Order manual di <a href="https://wa.me/6281344325013" target="_blank">WhatsApp</a></p>
+      </div>
+    </div>
+
+    <!-- Coming Soon -->
+    <div class="coming-soon" id="coming-soon">
+      🚧 Game ini akan segera hadir 🚀
+    </div>
+  </section>
+
+  <!-- Modal Invoice -->
+  <div class="modal" id="invoiceModal">
+    <div class="modal-content">
+      <h3>Invoice Pembelian</h3>
+      <p id="itemDetail"></p>
+      <label>Username Roblox:</label>
+      <input type="text" id="username">
+      <label>Link Gamepass:</label>
+      <input type="text" id="gamepass">
+      <label>No WhatsApp:</label>
+      <input type="text" id="whatsapp">
+
+      <!-- Payment Info -->
+      <div class="payment-info">
+        <strong>💳 Payment:</strong><br>
+        081344325013 <br>
+        Dana • ShopeePay • GoPay
+        <p><i>Setelah selesai melakukan payment ke 3 metode diatas (pilih salah 1), silahkan kirim buktinya ke wa nya aikoo yaaa, klik tombol "Kirim", kamu akan diarahkan ke kontak nya aikoo.</i></p>
+      </div>
+
+      <button onclick="submitInvoice()">Kirim</button>
+      <button class="close-btn" onclick="closeInvoice()">Batal</button>
+    </div>
+  </div>
+
+  <script>
+    function showRoblox(){
+      document.getElementById('roblox-prices').style.display = 'block';
+      document.getElementById('coming-soon').style.display = 'none';
+    }
+    function showComingSoon(){
+      document.getElementById('roblox-prices').style.display = 'none';
+      document.getElementById('coming-soon').style.display = 'block';
+    }
+
+    function openInvoice(item){
+      document.getElementById('itemDetail').innerText = "Item: " + item;
+      document.getElementById('invoiceModal').style.display = 'flex';
+    }
+    function closeInvoice(){
+      document.getElementById('invoiceModal').style.display = 'none';
+    }
+    function submitInvoice(){
+      let user = document.getElementById('username').value;
+      let link = document.getElementById('gamepass').value;
+      let wa = document.getElementById('whatsapp').value;
+      let item = document.getElementById('itemDetail').innerText;
+
+      if(user && link && wa){
+        let text = `Halo Admin,%0ASaya ingin order:%0A${item}%0AUsername: ${user}%0ALink Gamepass: ${link}%0ANo WhatsApp: ${wa}`;
+        window.open(`https://wa.me/6281344325013?text=${text}`, '_blank');
+        closeInvoice();
+      } else {
+        alert("Harap isi semua data sebelum mengirim!");
+      }
+    }
+  </script>
+
+</body>
+</html>
